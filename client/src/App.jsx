@@ -9,7 +9,7 @@ import InterviewReport from './pages/InterviewReport';
 import InterviewHistory from './pages/InterviewHistory';
 import Pricing from './pages/Pricing';
 
-export const ServerUrl = "http://localhost:8000"
+export const ServerUrl = "https://aiinterviewplatform-cl45.onrender.com/"
 function App() {
 
   const dispatch = useDispatch()
