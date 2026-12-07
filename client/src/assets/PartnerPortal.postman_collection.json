@@ -1,0 +1,919 @@
+{
+  "info": {
+    "name": "Partner Portal API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Full API collection for the Novasoft Partner Portal backend."
+  },
+  "variable": [
+    { "key": "base_url",      "value": "http://localhost:5000/api" },
+    { "key": "token",         "value": "" },
+    { "key": "refreshToken",  "value": "" },
+    { "key": "registerToken", "value": "" }
+  ],
+  "item": [
+
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "var r = pm.response.json();",
+            "if(r.token){ pm.collectionVariables.set('token', r.token); }",
+            "if(r.refreshToken){ pm.collectionVariables.set('refreshToken', r.refreshToken); }"
+          ], "type": "text/javascript" }}],
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@novasoft.com\",\n  \"password\": \"Password@123\"\n}" }
+          }
+        },
+        {
+          "name": "Get Register Token",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "var r = pm.response.json();",
+            "if(r.registerToken){ pm.collectionVariables.set('registerToken', r.registerToken); }"
+          ], "type": "text/javascript" }}],
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/get-register-token",
+            "header": []
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "var r = pm.response.json();",
+            "if(r.token){ pm.collectionVariables.set('token', r.token); }"
+          ], "type": "text/javascript" }}],
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/refresh-token",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/logout",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        },
+        {
+          "name": "Verify Token",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/verify-token",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/change-password",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"oldPassword\": \"Password@123\",\n  \"newPassword\": \"NewPassword@456\"\n}" }
+          }
+        },
+        {
+          "name": "Create Super Admin",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/auth/create-super-admin",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Super Admin\",\n  \"email\": \"admin@novasoft.com\",\n  \"password\": \"Password@123\"\n}" }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/users/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nishant Patel\",\n  \"name2\": \"\",\n  \"partnerno\": \"CUST-00045\",\n  \"email\": \"nishant.patel@novasoft.com\",\n  \"password\": \"Password@123\",\n  \"role\": \"customer\",\n  \"address\": \"123 Main Street\",\n  \"address2\": \"Suite 101\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"phoneNo\": \"+919876543210\",\n  \"vatRegistrationNo\": \"GST123456\",\n  \"currencyCode\": \"INR\",\n  \"paymentTermsCode\": \"NET30\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/users",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/users/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/users/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT", "url": "{{base_url}}/users/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nishant Patel\",\n  \"name2\": \"\",\n  \"address\": \"456 New Street\",\n  \"address2\": \"\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"phoneNo\": \"+919876543210\",\n  \"email\": \"nishant.patel@novasoft.com\",\n  \"vatRegistrationNo\": \"GST123456\",\n  \"currencyCode\": \"INR\",\n  \"paymentTermsCode\": \"NET30\"\n}" }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/users/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "Create Contact",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/contacts",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contactName\": \"Nishant Patel\",\n  \"contactNo\": \"CNT-1001\",\n  \"role\": \"Customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"companyNo\": \"CT000003\",\n  \"companyName\": \"Novasoft LLC\",\n  \"shipToCode\": \"SHIP001\",\n  \"vendorLocationCode\": \"\",\n  \"locationCode\": \"LOC001\",\n  \"address\": \"123 Main Street\",\n  \"address2\": \"Suite 101\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"email\": \"nishant.patel@novasoft.com\",\n  \"phone\": \"+919876543210\",\n  \"mobilePhoneNo\": \"\",\n  \"jobTitle\": \"Sales Manager\",\n  \"department\": \"\",\n  \"faxNo\": \"\",\n  \"homePage\": \"www.abc.com\",\n  \"languageCode\": \"\",\n  \"portalUser\": true,\n  \"portalAdmin\": false,\n  \"syncStatus\": \"Pending\",\n  \"lastSyncedDateTime\": null\n}" }
+          }
+        },
+        {
+          "name": "Create Contact (BC)",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/contacts/businesscentral",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-register-token", "value": "{{registerToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contactName\": \"Nishant Patel\",\n  \"contactNo\": \"CNT-1001\",\n  \"role\": \"Customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"companyNo\": \"CT000003\",\n  \"companyName\": \"Novasoft LLC\",\n  \"shipToCode\": \"SHIP001\",\n  \"vendorLocationCode\": \"\",\n  \"locationCode\": \"LOC001\",\n  \"address\": \"123 Main Street\",\n  \"address2\": \"Suite 101\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"email\": \"nishant.patel@novasoft.com\",\n  \"phone\": \"+919876543210\",\n  \"mobilePhoneNo\": \"\",\n  \"jobTitle\": \"Sales Manager\",\n  \"department\": \"\",\n  \"faxNo\": \"\",\n  \"homePage\": \"www.abc.com\",\n  \"languageCode\": \"\",\n  \"portalUser\": true,\n  \"portalAdmin\": false\n}" }
+          }
+        },
+        {
+          "name": "Get All Contacts",
+          "request": {
+            "method": "GET", "url": { "raw": "{{base_url}}/contacts", "host": ["{{base_url}}"], "path": ["contacts"], "query": [
+              { "key": "syncStatus", "value": "Pending", "disabled": true },
+              { "key": "partnerNo", "value": "CUST-00045", "disabled": true },
+              { "key": "companyNo", "value": "CT000003", "disabled": true }
+            ]},
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Contact by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/contacts/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Contacts by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/contacts/partner/CUST-00045",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Contact",
+          "request": {
+            "method": "PUT", "url": "{{base_url}}/contacts/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contactName\": \"Nishant Patel\",\n  \"contactNo\": \"CNT-1001\",\n  \"role\": \"Customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"companyNo\": \"CT000003\",\n  \"companyName\": \"Novasoft LLC\",\n  \"shipToCode\": \"SHIP001\",\n  \"vendorLocationCode\": \"\",\n  \"locationCode\": \"LOC001\",\n  \"address\": \"123 Main Street\",\n  \"address2\": \"Suite 101\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"email\": \"nishant.patel@novasoft.com\",\n  \"phone\": \"+919876543210\",\n  \"mobilePhoneNo\": \"\",\n  \"jobTitle\": \"Sales Manager\",\n  \"department\": \"\",\n  \"faxNo\": \"\",\n  \"homePage\": \"www.abc.com\",\n  \"languageCode\": \"\",\n  \"portalUser\": true,\n  \"portalAdmin\": false,\n  \"syncStatus\": \"Pending\"\n}" }
+          }
+        },
+        {
+          "name": "Update Sync Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/contacts/1/sync",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"syncStatus\": \"Synced\"\n}" }
+          }
+        },
+        {
+          "name": "Update Portal Access",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/contacts/1/portal",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"portalUser\": true,\n  \"portalAdmin\": false\n}" }
+          }
+        },
+        {
+          "name": "Delete Contact",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/contacts/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Partner Location Links",
+      "item": [
+        {
+          "name": "Create Link",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/partner-location-links",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"partnerType\": \"Customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"description\": \"Main Warehouse\",\n  \"addressCode\": \"ADDR001\",\n  \"addressName\": \"Vadodara Warehouse\",\n  \"locationCode\": \"LOC001\",\n  \"address\": \"123 Main Street\",\n  \"address2\": \"Suite 101\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"contact\": \"Nishant Patel\",\n  \"phoneNo\": \"+919876543210\",\n  \"isDefault\": true,\n  \"blocked\": false\n}" }
+          }
+        },
+        {
+          "name": "Create Link (BC)",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/partner-location-links/businesscentral",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-register-token", "value": "{{registerToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"partnerType\": \"Customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"description\": \"Main Warehouse\",\n  \"addressCode\": \"ADDR001\",\n  \"addressName\": \"Vadodara Warehouse\",\n  \"locationCode\": \"LOC001\",\n  \"address\": \"123 Main Street\",\n  \"address2\": \"\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390001\",\n  \"countryRegionCode\": \"IN\",\n  \"contact\": \"Nishant Patel\",\n  \"phoneNo\": \"+919876543210\",\n  \"isDefault\": true,\n  \"blocked\": false\n}" }
+          }
+        },
+        {
+          "name": "Get All Links",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/partner-location-links",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Link by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/partner-location-links/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Links by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/partner-location-links/partner/CUST-00045",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Default Link by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/partner-location-links/partner/CUST-00045/default",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Link",
+          "request": {
+            "method": "PUT", "url": "{{base_url}}/partner-location-links/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"partnerType\": \"Customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"description\": \"Updated Warehouse\",\n  \"addressCode\": \"ADDR001\",\n  \"addressName\": \"Vadodara Warehouse\",\n  \"locationCode\": \"LOC001\",\n  \"address\": \"456 New Road\",\n  \"address2\": \"\",\n  \"city\": \"Vadodara\",\n  \"postCode\": \"390002\",\n  \"countryRegionCode\": \"IN\",\n  \"contact\": \"Nishant Patel\",\n  \"phoneNo\": \"+919876543210\",\n  \"isDefault\": true,\n  \"blocked\": false\n}" }
+          }
+        },
+        {
+          "name": "Update Block Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/partner-location-links/1/block",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"blocked\": true\n}" }
+          }
+        },
+        {
+          "name": "Update Default Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/partner-location-links/1/default",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"isDefault\": true\n}" }
+          }
+        },
+        {
+          "name": "Delete Link",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/partner-location-links/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Create Item Request",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/items",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"batchNo\": \"BATCH-001\",\n  \"itemName\": \"Organic Wheat Flour\",\n  \"description\": \"Premium quality organic wheat flour\",\n  \"itemCategoryCode\": \"FOOD\",\n  \"baseUnitOfMeasure\": \"KG\",\n  \"netWeight\": 25.0,\n  \"grossWeight\": 25.5,\n  \"specifications\": \"ISO 9001 certified\",\n  \"ingredients\": \"100% organic wheat\",\n  \"allergenDeclaration\": \"Contains gluten\",\n  \"shelfLifeDays\": 365,\n  \"gtin\": \"1234567890123\",\n  \"eanCode\": \"EAN-001\",\n  \"unitPrice\": 45.00,\n  \"priceCurrencyCode\": \"INR\",\n  \"partnerNo\": \"CUST-00045\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Items",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/items",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Item by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/items/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Items by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/items/partner/CUST-00045",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Item by Key",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/items/key/PCNT-1001/CUST-00045/BATCH-001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Unit of Measures",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/items/unit-of-measures",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Download Import Template",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/items/import/template",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Import Items (CSV)",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/items/import",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "" }] }
+          }
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT", "url": "{{base_url}}/items/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"itemName\": \"Organic Wheat Flour Premium\",\n  \"description\": \"Updated description\",\n  \"unitPrice\": 50.00,\n  \"specifications\": \"ISO 9001 certified\",\n  \"shelfLifeDays\": 400\n}" }
+          }
+        },
+        {
+          "name": "Update Item Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/items/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Approved\"\n}" }
+          }
+        },
+        {
+          "name": "Update Item Block",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/items/1/block",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"blocked\": true\n}" }
+          }
+        },
+        {
+          "name": "Create Item Change Request",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/items/change-request",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"itemNo\": \"ITEM-001\",\n  \"changeType\": \"Price\",\n  \"oldValue\": \"45.00\",\n  \"newValue\": \"50.00\",\n  \"changeDescription\": \"Price increase due to raw material cost\",\n  \"partnerNo\": \"CUST-00045\",\n  \"partnerType\": \"Customer\"\n}" }
+          }
+        },
+        {
+          "name": "Create Price Change",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/items/price-change",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"itemNo\": \"ITEM-001\",\n  \"variantCode\": \"\",\n  \"newPrice\": 50.00,\n  \"oldPrice\": 45.00,\n  \"effectiveDate\": \"2026-04-10\",\n  \"endingDate\": null,\n  \"currencyCode\": \"INR\",\n  \"unitOfMeasureCode\": \"KG\",\n  \"minimumQuantity\": 1,\n  \"partnerNo\": \"CUST-00045\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Item",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/items/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Sales Orders",
+      "item": [
+        {
+          "name": "Create Sales Order",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/sales-orders",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"orderType\": \"Sales\",\n  \"partnerNo\": \"CUST-00045\",\n  \"partnerType\": \"Customer\",\n  \"shipToCode\": \"SHIP001\",\n  \"locationCode\": \"LOC001\",\n  \"orderDate\": \"2026-04-10\",\n  \"requestedDeliveryDate\": \"2026-04-20\",\n  \"currencyCode\": \"INR\",\n  \"externalDocumentNo\": \"EXT-001\",\n  \"orderStagingLines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"ITEM-001\",\n      \"description\": \"Organic Wheat Flour\",\n      \"quantity\": 100,\n      \"unitOfMeasureCode\": \"KG\",\n      \"unitPrice\": 45.00,\n      \"lineDiscountPercent\": 0,\n      \"lineDiscountAmount\": 0,\n      \"lineAmount\": 4500.00,\n      \"locationCode\": \"LOC001\",\n      \"deliveryDate\": \"2026-04-20\",\n      \"variantCode\": \"\"\n    }\n  ]\n}" }
+          }
+        },
+        {
+          "name": "Get All Sales Orders",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/sales-orders",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Sales Order by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/sales-orders/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Orders by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/sales-orders/partner/CUST-00045",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Sales Order",
+          "request": {
+            "method": "PUT", "url": "{{base_url}}/sales-orders/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"requestedDeliveryDate\": \"2026-04-25\",\n  \"externalDocumentNo\": \"EXT-002\"\n}" }
+          }
+        },
+        {
+          "name": "Update Sales Order Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/sales-orders/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Confirmed\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Sales Order",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/sales-orders/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Purchase Orders",
+      "item": [
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/purchase-orders",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"orderType\": \"Purchase\",\n  \"partnerNo\": \"VEN000001\",\n  \"partnerType\": \"Vendor\",\n  \"shipToCode\": \"SHIP001\",\n  \"locationCode\": \"LOC001\",\n  \"orderDate\": \"2026-04-10\",\n  \"requestedDeliveryDate\": \"2026-04-20\",\n  \"currencyCode\": \"INR\",\n  \"externalDocumentNo\": \"PO-EXT-001\",\n  \"orderStagingLines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"ITEM-001\",\n      \"description\": \"Organic Wheat Flour\",\n      \"quantity\": 500,\n      \"unitOfMeasureCode\": \"KG\",\n      \"unitPrice\": 40.00,\n      \"lineDiscountPercent\": 5,\n      \"lineDiscountAmount\": 1000.00,\n      \"lineAmount\": 19000.00,\n      \"locationCode\": \"LOC001\",\n      \"deliveryDate\": \"2026-04-20\",\n      \"variantCode\": \"\"\n    }\n  ]\n}" }
+          }
+        },
+        {
+          "name": "Get All Purchase Orders",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/purchase-orders",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Purchase Order by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/purchase-orders/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Orders by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/purchase-orders/partner/VEN000001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Approved Items for Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/purchase-orders/items/VEN000001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Approved Item Detail",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/purchase-orders/items/VEN000001/BATCH-001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Locations for Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/purchase-orders/locations",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Purchase Order Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/purchase-orders/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Released\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Purchase Order",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/purchase-orders/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "Create Invoice",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/invoices",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"invoiceType\": \"Sales\",\n  \"invoiceNo\": \"INV-2026-001\",\n  \"invoiceDate\": \"2026-04-10\",\n  \"dueDate\": \"2026-05-10\",\n  \"partnerNo\": \"CUST-00045\",\n  \"partnerType\": \"Customer\",\n  \"totalAmount\": 4500.00,\n  \"currencyCode\": \"INR\",\n  \"outstandingAmount\": 4500.00,\n  \"status\": \"Open\",\n  \"bcInvoiceNo\": \"\",\n  \"linkedOrderNo\": \"SO-001\",\n  \"portalInvoiceLine\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"ITEM-001\",\n      \"description\": \"Organic Wheat Flour\",\n      \"lineAmount\": 4500.00,\n      \"lineDiscount\": 0,\n      \"lineDiscountAmount\": 0,\n      \"quantity\": 100,\n      \"unitPrice\": 45.00,\n      \"unitOfMeasureCode\": \"KG\",\n      \"vat\": 18,\n      \"vatAmount\": 810.00,\n      \"variantCode\": \"\"\n    }\n  ]\n}" }
+          }
+        },
+        {
+          "name": "Get All Invoices",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/invoices",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Invoice by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/invoices/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Invoice by No",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/invoices/no/INV-2026-001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Invoices by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/invoices/partner/CUST-00045",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Invoice Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/invoices/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Paid\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Invoice",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/invoices/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/payments",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"partnerNo\": \"VEN000001\",\n  \"partnerType\": \"Vendor\",\n  \"paymentDate\": \"2026-04-10\",\n  \"amount\": 19000.00,\n  \"currencyCode\": \"INR\",\n  \"paymentMethodCode\": \"BANK\",\n  \"linkedDocumentNo\": \"PO-001\",\n  \"referenceNo\": \"REF-001\",\n  \"status\": \"Pending\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Payments",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/payments",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/payments/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Payments by Partner",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/payments/partner/VEN000001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Payment Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/payments/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Completed\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Payment",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/payments/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Sales Shipments",
+      "item": [
+        {
+          "name": "Create Sales Shipment",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/sales-shipments",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"deliveryType\": \"Shipment\",\n  \"partnerNo\": \"CUST-00045\",\n  \"partnerType\": \"Customer\",\n  \"linkedOrderNo\": \"SO-001\",\n  \"shipmentNo\": \"SHIP-001\",\n  \"trackingNo\": \"TRACK-001\",\n  \"carrierCode\": \"FEDEX\",\n  \"shipmentDate\": \"2026-04-12\",\n  \"expectedDeliveryDate\": \"2026-04-15\",\n  \"locationCode\": \"LOC001\",\n  \"shipToCode\": \"SHIP001\",\n  \"status\": \"Shipped\",\n  \"bcDocumentNo\": \"\",\n  \"deliveryStagingsLine\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"ITEM-001\",\n      \"description\": \"Organic Wheat Flour\",\n      \"expirationDate\": \"2027-04-10\",\n      \"lotNo\": \"LOT-001\",\n      \"orderedQuantity\": 100,\n      \"remainingQuantity\": 0,\n      \"serialNo\": \"\",\n      \"shippedQuantity\": 100,\n      \"unitOfMeasureCode\": \"KG\",\n      \"variantCode\": \"\"\n    }\n  ]\n}" }
+          }
+        },
+        {
+          "name": "Get All Sales Shipments",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/sales-shipments",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Sales Shipment by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/sales-shipments/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Shipment by Portal Doc No",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/sales-shipments/portal/PDOC-001",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Shipment Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/sales-shipments/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Delivered\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Sales Shipment",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/sales-shipments/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "BC User Registrations",
+      "item": [
+        {
+          "name": "Create BC User Registration",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/bc-user-registrations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"bcUserId\": \"BC-USER-001\",\n  \"name\": \"Nishant Patel\",\n  \"email\": \"nishant.patel@novasoft.com\",\n  \"role\": \"customer\",\n  \"partnerNo\": \"CUST-00045\",\n  \"partnerType\": \"Customer\",\n  \"status\": \"Pending\"\n}" }
+          }
+        },
+        {
+          "name": "Get All BC Registrations",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/bc-user-registrations",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get BC Registration by ID",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/bc-user-registrations/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update BC Registration Status",
+          "request": {
+            "method": "PATCH", "url": "{{base_url}}/bc-user-registrations/1/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Approved\"\n}" }
+          }
+        },
+        {
+          "name": "Delete BC Registration",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/bc-user-registrations/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Permissions",
+      "item": [
+        {
+          "name": "Get All Screens",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/permissions/screens",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get My Permissions",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/permissions/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Check Permission",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/permissions/check/CONTACTS/READ",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Get Permissions by Role",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/permissions/role/customer",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Set Role Permissions",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/permissions/role/customer",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"permissions\": [\n    { \"screenCode\": \"CONTACTS\", \"canRead\": true, \"canWrite\": true, \"canModify\": true, \"canDelete\": false },\n    { \"screenCode\": \"ITEMS\",    \"canRead\": true, \"canWrite\": true, \"canModify\": false, \"canDelete\": false }\n  ]\n}" }
+          }
+        },
+        {
+          "name": "Bulk Set Role Permissions",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/permissions/role/customer/bulk",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"canRead\": true,\n  \"canWrite\": true,\n  \"canModify\": false,\n  \"canDelete\": false\n}" }
+          }
+        },
+        {
+          "name": "Get User Permissions",
+          "request": {
+            "method": "GET", "url": "{{base_url}}/permissions/user/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Set User Permissions",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/permissions/user/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"permissions\": [\n    { \"screenCode\": \"CONTACTS\", \"canRead\": true, \"canWrite\": false, \"canModify\": false, \"canDelete\": false }\n  ]\n}" }
+          }
+        },
+        {
+          "name": "Remove User Permission Override",
+          "request": {
+            "method": "DELETE", "url": "{{base_url}}/permissions/user/1/screen/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Sync Database Tables",
+          "request": {
+            "method": "POST", "url": "{{base_url}}/permissions/sync-tables",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    }
+
+  ]
+}
