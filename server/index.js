@@ -10,7 +10,7 @@ import paymentRouter from "./routes/payment.route.js";
 dotenv.config();
 const app= express();
 app.use(cors({
-    origin:"https://aiinterviewplatform-1client.onrender.com/",
+    origin:"https://aiinterviewplatform-1client.onrender.com",
     credentials:true
 }))
 
